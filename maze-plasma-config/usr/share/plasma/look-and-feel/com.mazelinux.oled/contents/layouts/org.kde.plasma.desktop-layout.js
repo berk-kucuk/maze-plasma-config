@@ -36,17 +36,21 @@ var kickoff = top.addWidget("org.kde.plasma.kickoff");
 kickoff.currentConfigGroup = ["General"];
 kickoff.writeConfig("icon", "/usr/share/pixmaps/maze-simple-logo.png");
 // Same favorites as the skel layout: every default Maze app with a window
-// (optional apps are left out), then the terminal, browser and VPN.
+// and nothing else: no optional Maze apps, no third-party apps.
 // Maze Panic Mode is deliberately left out — it is one keystroke away on
 // Ctrl+Alt+P and should not sit where a stray click launches it.
 kickoff.writeConfig("favorites", [
     "maze-welcome.desktop",
     "maze-control-center.desktop",
+    "maze-terminal.desktop",
     "maze-store.desktop",
     "maze-guard.desktop",
     "maze-cloak.desktop",
     "entropy-shield.desktop",
     "qlam.desktop",
+    "maze-glovebox.desktop",
+    "maze-scrub.desktop",
+    "maze-capsule.desktop",
     "maze-ai.desktop",
     "maze-connect.desktop",
     "haze.desktop",
@@ -55,9 +59,6 @@ kickoff.writeConfig("favorites", [
     "maze-kernel.desktop",
     "maze-wallpaper.desktop",
     "maze-donate.desktop",
-    "org.kde.konsole.desktop",
-    "firefox.desktop",
-    "proton.vpn.app.gtk.desktop",
 ]);
 
 top.addWidget("org.kde.plasma.panelspacer");

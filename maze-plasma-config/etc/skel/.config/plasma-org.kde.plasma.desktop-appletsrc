@@ -43,7 +43,7 @@ immutability=1
 plugin=org.kde.plasma.icontasks
 
 [Containments][29][Applets][6][Configuration][General]
-launchers=applications:maze-control-center.desktop,applications:org.kde.konsole.desktop,applications:systemsettings.desktop,applications:org.kde.dolphin.desktop,applications:firefox.desktop,applications:org.torproject.torbrowser-launcher.desktop,applications:proton.vpn.app.gtk.desktop,applications:maze-ai.desktop,applications:maze-connect.desktop,applications:entropy-shield.desktop,applications:haze.desktop,applications:hazedrop.desktop,applications:maze-guard.desktop,applications:qlam.desktop
+launchers=applications:maze-control-center.desktop,applications:maze-terminal.desktop,applications:systemsettings.desktop,applications:org.kde.dolphin.desktop,applications:firefox.desktop,applications:org.torproject.torbrowser-launcher.desktop,applications:proton.vpn.app.gtk.desktop,applications:maze-ai.desktop,applications:maze-connect.desktop,applications:entropy-shield.desktop,applications:haze.desktop,applications:hazedrop.desktop,applications:maze-guard.desktop,applications:qlam.desktop
 
 [Containments][29][General]
 AppletOrder=6
@@ -267,7 +267,7 @@ DialogHeight=630
 DialogWidth=810
 
 [Containments][3][Applets][4][Configuration][General]
-favorites=maze-welcome.desktop,maze-control-center.desktop,maze-store.desktop,maze-guard.desktop,maze-cloak.desktop,entropy-shield.desktop,qlam.desktop,maze-ai.desktop,maze-connect.desktop,haze.desktop,hazedrop.desktop,maze-hardware.desktop,maze-kernel.desktop,maze-wallpaper.desktop,maze-donate.desktop,org.kde.konsole.desktop,firefox.desktop,proton.vpn.app.gtk.desktop
+favorites=maze-welcome.desktop,maze-control-center.desktop,maze-terminal.desktop,maze-store.desktop,maze-guard.desktop,maze-cloak.desktop,entropy-shield.desktop,qlam.desktop,maze-glovebox.desktop,maze-scrub.desktop,maze-capsule.desktop,maze-ai.desktop,maze-connect.desktop,haze.desktop,hazedrop.desktop,maze-hardware.desktop,maze-kernel.desktop,maze-wallpaper.desktop,maze-donate.desktop
 favoritesPortedToKAstats=false
 icon=/usr/share/pixmaps/maze-simple-logo.png
 systemFavorites=suspend\\,hibernate\\,reboot\\,shutdown

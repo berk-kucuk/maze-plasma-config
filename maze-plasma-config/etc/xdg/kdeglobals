@@ -1,0 +1,5 @@
+# Maze Linux system default: Maze Terminal is the terminal Dolphin, KRunner
+# and "Open Terminal Here" start. A user's own ~/.config/kdeglobals wins.
+[General]
+TerminalApplication=maze-terminal
+TerminalService=maze-terminal.desktop

@@ -4,7 +4,7 @@ _launch=Ctrl+Alt+P,Ctrl+Alt+P,Maze Panic Mode
 
 [yakuake]
 _k_friendly_name=Yakuake
-toggle-window-state=F12,F12,Open/Retract Yakuake
+toggle-window-state=none,F12,Open/Retract Yakuake
 
 [ActivityManager]
 _k_friendly_name=Activity Manager
@@ -274,6 +274,15 @@ switch to next activity=,,Switch to Next Activity
 switch to previous activity=,,Switch to Previous Activity
 toggle do not disturb=,,Toggle do not disturb
 
+[services][maze-terminal.desktop]
+_launch=Ctrl+Alt+T
+
+[services][maze-terminal-drop.desktop]
+_launch=F12
+
+[services][org.kde.konsole.desktop]
+_launch=none
+
 [services][org.kde.spectacle.desktop]
 CurrentMonitorScreenShot=
 OpenWithoutScreenshot=
@@ -291,4 +300,4 @@ _k_friendly_name=Wacom Tablet
 
 [yakuake]
 _k_friendly_name=Yakuake
-toggle-window-state=F12,F12,Open/Retract Yakuake
+toggle-window-state=none,F12,Open/Retract Yakuake
