@@ -43,7 +43,7 @@ immutability=1
 plugin=org.kde.plasma.icontasks
 
 [Containments][29][Applets][6][Configuration][General]
-launchers=applications:maze-control-center.desktop,applications:maze-terminal.desktop,applications:systemsettings.desktop,applications:org.kde.dolphin.desktop,applications:firefox.desktop,applications:org.torproject.torbrowser-launcher.desktop,applications:proton.vpn.app.gtk.desktop,applications:maze-ai.desktop,applications:maze-connect.desktop,applications:entropy-shield.desktop,applications:haze.desktop,applications:hazedrop.desktop,applications:maze-guard.desktop,applications:qlam.desktop
+launchers=applications:maze-control-center.desktop,applications:maze-terminal.desktop,applications:systemsettings.desktop,applications:org.kde.dolphin.desktop,applications:firefox.desktop,applications:org.torproject.torbrowser-launcher.desktop,applications:maze-ai.desktop,applications:maze-connect.desktop,applications:entropy-shield.desktop,applications:haze.desktop,applications:hazedrop.desktop,applications:maze-guard.desktop,applications:qlam.desktop
 
 [Containments][29][General]
 AppletOrder=6
