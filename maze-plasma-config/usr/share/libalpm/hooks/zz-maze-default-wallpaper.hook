@@ -1,0 +1,16 @@
+# Maze Linux (maze-plasma-config) — keep Maze-Dust as the Plasma default.
+# plasma-workspace and oxygen ship the files this patches (org.kde.image's
+# main.xml, the look-and-feel "defaults"); each upgrade restores KDE's own.
+[Trigger]
+Type = Package
+Operation = Install
+Operation = Upgrade
+Target = plasma-workspace
+Target = oxygen
+Target = maze-plasma-config
+
+[Action]
+Description = Keeping the Maze default wallpaper...
+When = PostTransaction
+Depends = python
+Exec = /usr/lib/maze-plasma-config/set-default-wallpaper

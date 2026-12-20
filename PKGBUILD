@@ -19,7 +19,7 @@
 
 pkgname=maze-plasma-config
 pkgver=1.2.7
-pkgrel=14
+pkgrel=15
 pkgdesc="Maze Linux KDE Plasma desktop preset (panel layout, widgets, defaults, .zshrc) seeded via /etc/skel"
 arch=('any')
 url="https://mazelinux.com.tr"
