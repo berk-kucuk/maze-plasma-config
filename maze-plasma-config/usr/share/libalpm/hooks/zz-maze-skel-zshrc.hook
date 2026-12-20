@@ -1,0 +1,20 @@
+# Maze Linux (maze-plasma-config) — keep the Maze .zshrc in /etc/skel.
+#
+# /etc/skel/.zshrc belongs to grml-zsh-config. The installer copies the Maze
+# .zshrc (staged at /usr/local/share/maze/skel-zshrc, see PKGBUILD) over it,
+# but every grml-zsh-config upgrade put grml's copy back, so accounts created
+# after that (System Settings > Users, useradd -m) got grml's prompt instead of
+# the Maze one. Also triggered by this package, so installing or upgrading it
+# repairs a machine that was already reverted.
+[Trigger]
+Type = Package
+Operation = Install
+Operation = Upgrade
+Target = grml-zsh-config
+Target = maze-plasma-config
+
+[Action]
+Description = Keeping the Maze .zshrc for new users...
+When = PostTransaction
+Depends = coreutils
+Exec = /bin/sh -c '[ -f /usr/local/share/maze/skel-zshrc ] && [ -d /etc/skel ] || exit 0; cp -f /usr/local/share/maze/skel-zshrc /etc/skel/.zshrc'

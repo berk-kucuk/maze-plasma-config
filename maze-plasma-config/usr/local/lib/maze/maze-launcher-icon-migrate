@@ -1,0 +1,45 @@
+#!/bin/bash
+# maze-launcher-icon-migrate — move the panel launcher off the old white logo.
+#
+# Up to maze-plasma-config 1.2.7-1 the launcher (Kickoff) icon was the fixed
+# white PNG /usr/share/pixmaps/maze-simple-logo.png, which is invisible on the
+# Maze Light panel. Since 1.2.7-3 it is maze-start-symbolic, an icon Plasma draws in
+# the theme's text colour (white on Maze OLED, black on Maze Light). /etc/skel
+# only reaches users created from now on, so this runs at every login for
+# every user (from /etc/xdg/autostart) and swaps that one exact PNG path.
+#
+# Only a launcher still showing that exact file is changed; any icon a user
+# picked themselves is left alone, so running it on every login is harmless.
+set -u
+
+OLD="/usr/share/pixmaps/maze-simple-logo.png"
+NEW="maze-start-symbolic"
+
+grep -qsF "${OLD}" "${XDG_CONFIG_HOME:-${HOME}/.config}/plasma-org.kde.plasma.desktop-appletsrc" || exit 0
+
+QDBUS=""
+for c in qdbus6 qdbus qdbus-qt6; do command -v "$c" >/dev/null 2>&1 && { QDBUS="$c"; break; }; done
+[ -n "${QDBUS}" ] || exit 0
+
+i=0
+while [ "$i" -lt 30 ]; do
+    "${QDBUS}" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript 'print(1)' >/dev/null 2>&1 && break
+    i=$((i + 1)); sleep 2
+done
+
+# Plasma has to make the change itself: it keeps the panel config in memory
+# and would write the old value back over an edited file.
+"${QDBUS}" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript '
+var ps = panels();
+for (var i = 0; i < ps.length; i++) {
+    var ws = ps[i].widgets();
+    for (var j = 0; j < ws.length; j++) {
+        var w = ws[j];
+        w.currentConfigGroup = ["General"];
+        if (String(w.readConfig("icon", "")) == "'"${OLD}"'") {
+            w.writeConfig("icon", "'"${NEW}"'");
+            w.reloadConfig();
+        }
+    }
+}' >/dev/null 2>&1 || true
+exit 0

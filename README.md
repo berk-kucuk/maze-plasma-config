@@ -9,7 +9,13 @@ The **Maze Linux KDE Plasma desktop preset**, extracted from the ISO's
 | Path | Contents |
 | ---- | -------- |
 | `etc/skel/.config/` | Plasma panel/dock layout (`plasma-org.kde.plasma.desktop-appletsrc`), `kwinrc`, `kdeglobals`, `konsolerc`, shortcuts, splash, autostart, … |
-| `etc/skel/.local/share/plasma/plasmoids/` | Bundled third-party widgets — latte separator, netspeed, thermal monitor, plasmusic toolbar |
+| `usr/share/plasma/plasmoids/` | Bundled third-party widgets — latte separator, netspeed, thermal monitor, plasmusic toolbar (system-wide, so package updates reach every user) |
+| `usr/share/plasma/look-and-feel/` | The **Maze OLED** (`com.mazelinux.oled`) and **Maze Light** (`com.mazelinux.oled.light`) global themes: defaults, desktop layout, splash and the Global Theme previews |
+| `usr/share/color-schemes/` | `MazeDark` and `MazeLight` colour schemes |
+| `usr/share/icons/hicolor/scalable/apps/maze-start-symbolic.svg` | Panel launcher icon; Plasma draws it in the theme's text colour (white on Maze OLED, black on Maze Light) |
+| `etc/xdg/autostart/`, `usr/local/lib/maze/maze-launcher-icon-migrate` | Runs at every login for every user: moves a launcher still using the old white `maze-simple-logo.png` to `maze-start-symbolic` |
+| `etc/xdg/kdeglobals`, `etc/xdg/mimeapps.list` | System defaults: Maze Terminal as terminal, Firefox/Thunderbird default apps |
+| `etc/xdg/kded6rc` | Turns off KDE's yearly donation notification for every user, so nobody donates to KDE thinking it is Maze (re-enable in System Settings > Background Services) |
 | `usr/local/share/maze/skel-zshrc` | Default Z-shell config, shipped **staged** (not as `/etc/skel/.zshrc`) because `grml-zsh-config` owns that path — `deploy-to-target.sh` / `setup-live-user.sh` copy it into place after install |
 
 These are `/etc/skel` templates (copied into new users' homes at account
@@ -84,11 +90,18 @@ maze-plasma-config/
 
 ## Notes
 
-- The bundled plasmoids are third-party pure-QML widgets shipped for
-  convenience (same as the current ISO). They could later move to their own
-  packages if you prefer to track them upstream.
+- The bundled plasmoids are third-party pure-QML widgets, installed system-wide
+  under `/usr/share/plasma/plasmoids`. Up to 1.2.7-10 they were seeded into each
+  home from `/etc/skel`, where no update reached them;
+  `maze-plasmoid-migrate` (autostart) removes those home copies when they are
+  unchanged.
+- `/etc/skel/.zshrc` belongs to grml-zsh-config; `zz-maze-skel-zshrc.hook` puts
+  the Maze `.zshrc` back after each grml-zsh-config upgrade.
 - The `autostart/maze-apply-wallpaper.desktop` entry references the
   `maze-apply-wallpaper` tool from the **maze-tools** package.
+- Global Theme previews are drawn by `./make-previews.sh` from the
+  `maze-start-symbolic` mark: white on black for Maze OLED, black on white for
+  Maze Light. Re-run it if the mark changes, then bump pkgrel.
 
 ## License
 

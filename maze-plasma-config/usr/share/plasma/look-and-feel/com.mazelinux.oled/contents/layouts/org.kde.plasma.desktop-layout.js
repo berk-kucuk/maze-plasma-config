@@ -15,9 +15,14 @@
 // wallpaper with active blur, plus live wallpapers and media mode from the
 // Maze Wallpaper app. If the plugin were ever missing Plasma simply shows no
 // wallpaper (it never aborts the layout the way a missing applet would).
-for (var i = 0; i < screenCount; ++i) {
-    var desktop = new Activity;
-    desktop.name = "Maze";
+//
+// The desktops of the current activity, one per screen: Plasma 6's script
+// engine has no `Activity` constructor (the old `new Activity` threw a
+// TypeError here, so the script stopped before any panel was made and applying
+// the theme left a desktop with no panels at all).
+var desktopsArray = desktopsForActivity(currentActivity());
+for (var i = 0; i < desktopsArray.length; ++i) {
+    var desktop = desktopsArray[i];
     desktop.wallpaperPlugin = "com.mazelinux.wallpaper";
     desktop.currentConfigGroup = ["Wallpaper", "com.mazelinux.wallpaper", "General"];
     desktop.writeConfig("Kind", "image");
@@ -34,7 +39,7 @@ top.height = Math.round(gridUnit * 1.6);
 
 var kickoff = top.addWidget("org.kde.plasma.kickoff");
 kickoff.currentConfigGroup = ["General"];
-kickoff.writeConfig("icon", "/usr/share/pixmaps/maze-simple-logo.png");
+kickoff.writeConfig("icon", "maze-start-symbolic");
 // Same favorites as the skel layout: every default Maze app with a window
 // and nothing else: no optional Maze apps, no third-party apps.
 // Maze Panic Mode is deliberately left out — it is one keystroke away on

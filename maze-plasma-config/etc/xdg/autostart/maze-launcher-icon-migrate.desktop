@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Maze launcher icon update
+Comment=Switch the panel launcher to the Maze icon that follows the light/dark theme
+Exec=/usr/local/lib/maze/maze-launcher-icon-migrate
+Terminal=false
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-after=plasmashell
+X-KDE-autostart-phase=2

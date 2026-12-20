@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Maze panel widgets update
+Comment=Use the system copy of the Maze panel widgets instead of an old copy in the home folder
+Exec=/usr/local/lib/maze/maze-plasmoid-migrate
+Terminal=false
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=0

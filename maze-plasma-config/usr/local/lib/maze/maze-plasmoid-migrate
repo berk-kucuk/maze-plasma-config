@@ -1,0 +1,41 @@
+#!/bin/bash
+# maze-plasmoid-migrate — let existing users get the panel widgets from the
+# system copy.
+#
+# Up to maze-plasma-config 1.2.7-10 the third-party panel widgets (netspeed,
+# thermal monitor, latte separator, plasmusic toolbar) were seeded into each
+# home's ~/.local/share/plasma/plasmoids from /etc/skel. A home copy wins over
+# /usr/share/plasma/plasmoids, so no package update ever reached them. They now
+# live in /usr/share/plasma/plasmoids; this removes a home copy ONLY when it is
+# byte-for-byte the one Maze shipped (manifest hash below) and the system copy
+# exists. A widget the user installed or updated themselves is left alone.
+# Runs at every login (from /etc/xdg/autostart); a no-op once done.
+set -u
+
+DIR="${XDG_DATA_HOME:-${HOME}/.local/share}/plasma/plasmoids"
+SYS="${MAZE_PLASMOID_SYSDIR:-/usr/share/plasma/plasmoids}"
+[ -d "${DIR}" ] || exit 0
+
+# id  sha256 of "sha256sum" over the sorted file list of the shipped copy
+SHIPPED="
+org.kde.latte.separator 44ef9c1f4b7761381b06716647a52456f4dedbf254545edb702292258a5f8015
+org.kde.netspeedWidget c28868c391600d9b243da6b0911b879465a343e4d06d6b14340b98441d095ec9
+org.kde.olib.thermalmonitor 95b8191c475653e1b6c76e28ae96e2fb533687f2ef6252c0ea95449a0b9a4b16
+plasmusic-toolbar 1c2ed11e9cb5db72470d601a00e370458917b57f3bec09abc3f365eadc6832a1
+"
+
+tree_hash() {
+    ( cd "$1" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum ) \
+        | sha256sum | cut -c1-64
+}
+
+printf '%s\n' "${SHIPPED}" | while read -r id sum; do
+    [ -n "${id}" ] || continue
+    home_copy="${DIR}/${id}"
+    [ -d "${home_copy}" ] && [ ! -L "${home_copy}" ] || continue
+    [ -f "${SYS}/${id}/metadata.json" ] || continue
+    [ "$(tree_hash "${home_copy}")" = "${sum}" ] || continue
+    rm -rf -- "${home_copy}"
+done
+rmdir "${DIR}" 2>/dev/null || true
+exit 0

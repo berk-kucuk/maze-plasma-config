@@ -1,0 +1,6 @@
+# Maze Linux: do not autoload KDE's yearly donation request. Its notification
+# shows up on a Maze desktop with no context, so users may think they are
+# donating to Maze. KDE can still be supported from kde.org/donate.
+# A user can turn it back on in System Settings > Background Services.
+[Module-donationmessage]
+autoload=false

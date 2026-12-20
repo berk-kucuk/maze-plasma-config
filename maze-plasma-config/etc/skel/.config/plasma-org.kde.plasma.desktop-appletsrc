@@ -269,7 +269,7 @@ DialogWidth=810
 [Containments][3][Applets][4][Configuration][General]
 favorites=maze-welcome.desktop,maze-control-center.desktop,maze-terminal.desktop,maze-store.desktop,maze-guard.desktop,maze-cloak.desktop,entropy-shield.desktop,qlam.desktop,maze-glovebox.desktop,maze-scrub.desktop,maze-capsule.desktop,maze-ai.desktop,maze-connect.desktop,haze.desktop,hazedrop.desktop,maze-hardware.desktop,maze-kernel.desktop,maze-wallpaper.desktop,maze-donate.desktop
 favoritesPortedToKAstats=false
-icon=/usr/share/pixmaps/maze-simple-logo.png
+icon=maze-start-symbolic
 systemFavorites=suspend\\,hibernate\\,reboot\\,shutdown
 
 [Containments][3][Applets][43]

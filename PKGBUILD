@@ -19,12 +19,16 @@
 
 pkgname=maze-plasma-config
 pkgver=1.2.7
-pkgrel=1
+pkgrel=12
 pkgdesc="Maze Linux KDE Plasma desktop preset (panel layout, widgets, defaults, .zshrc) seeded via /etc/skel"
 arch=('any')
-url="https://mazelinux.berkkucukk.com.tr"
+url="https://mazelinux.com.tr"
 license=('GPL3')
-depends=('inter-font')
+# The skel and look-and-feel files use what these ship: the Maze-Dust
+# wallpaper, maze-simple-logo and (through maze-wallpaper) the
+# com.mazelinux.wallpaper plugin from maze-branding; maze-apply-wallpaper,
+# started at every login, from maze-tools.
+depends=('inter-font' 'maze-branding' 'maze-tools')
 optdepends=(
   'plasma-desktop: the KDE Plasma session these presets configure'
   'zsh: the shell the shipped /etc/skel/.zshrc targets'
@@ -61,6 +65,7 @@ package() {
   # The .zshrc is shipped STAGED at /usr/local/share/maze/skel-zshrc — NOT as
   # /etc/skel/.zshrc — because grml-zsh-config already owns that path (installing
   # both would file-conflict during the ISO's pacstrap). deploy-to-target.sh and
-  # setup-live-user.sh copy it into place after install, exactly as before.
+  # setup-live-user.sh copy it into place after install, and
+  # zz-maze-skel-zshrc.hook copies it back after every grml-zsh-config upgrade.
   cp -a "${startdir}/maze-plasma-config/usr" "${pkgdir}/usr"
 }
