@@ -93,8 +93,9 @@ maze-plasma-config/
 - The bundled plasmoids are third-party pure-QML widgets, installed system-wide
   under `/usr/share/plasma/plasmoids`. Up to 1.2.7-10 they were seeded into each
   home from `/etc/skel`, where no update reached them;
-  `maze-plasmoid-migrate` (autostart) removes those home copies when they are
-  unchanged.
+  `maze-plasmoid-migrate` removes those home copies when they are unchanged. It
+  runs as `ExecStartPre` of `plasma-plasmashell.service`, not from autostart:
+  deleting them while Plasma is loading breaks the widgets for that session.
 - `/etc/skel/.zshrc` belongs to grml-zsh-config; `zz-maze-skel-zshrc.hook` puts
   the Maze `.zshrc` back after each grml-zsh-config upgrade.
 - The `autostart/maze-apply-wallpaper.desktop` entry references the

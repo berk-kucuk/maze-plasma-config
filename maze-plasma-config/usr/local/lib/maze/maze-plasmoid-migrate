@@ -9,7 +9,9 @@
 # live in /usr/share/plasma/plasmoids; this removes a home copy ONLY when it is
 # byte-for-byte the one Maze shipped (manifest hash below) and the system copy
 # exists. A widget the user installed or updated themselves is left alone.
-# Runs at every login (from /etc/xdg/autostart); a no-op once done.
+# Runs before every plasmashell start (ExecStartPre in
+# plasma-plasmashell.service.d/20-maze-plasmoid-migrate.conf), never alongside
+# it: Plasma must not see the home copies vanish. A no-op once done.
 set -u
 
 DIR="${XDG_DATA_HOME:-${HOME}/.local/share}/plasma/plasmoids"

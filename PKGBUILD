@@ -18,8 +18,8 @@
 # the pin to the live user's own panel config in setup-live-user.sh instead.
 
 pkgname=maze-plasma-config
-pkgver=1.2.7
-pkgrel=15
+pkgver=1.2.8
+pkgrel=1
 pkgdesc="Maze Linux KDE Plasma desktop preset (panel layout, widgets, defaults, .zshrc) seeded via /etc/skel"
 arch=('any')
 url="https://mazelinux.com.tr"
